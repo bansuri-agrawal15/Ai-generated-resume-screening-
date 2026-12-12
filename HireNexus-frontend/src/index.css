@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7f9f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff5f1;
+  --bg-sage-wash: #e5efe8;
+
+  --emerald-deep: #0b3b2c;
+  --emerald-primary: #114b38;
+  --emerald-hover: #0d3a2b;
+  --emerald-mid: #1d6f52;
+  --mint-accent: #52b788;
+  --mint-soft: #d8f3dc;
+
+  --text-primary: #102019;
+  --text-secondary: #43574d;
+  --text-muted: #6c7f75;
+
+  --border-hairline: rgba(16, 32, 25, 0.09);
+  --border-strong: rgba(16, 32, 25, 0.16);
+  --shadow-card: 0 1px 2px rgba(11, 59, 44, 0.04), 0 8px 24px -12px rgba(11, 59, 44, 0.08);
+}
+
+@layer base {
+  html {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.HireNexus-gradient-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(60% 50% at 88% 8%, rgba(82, 183, 136, 0.14) 0%, rgba(247, 249, 247, 0) 70%),
+    radial-gradient(45% 45% at 10% 24%, rgba(216, 243, 220, 0.45) 0%, rgba(247, 249, 247, 0) 72%);
+}
+
+.HireNexus-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.HireNexus-btn-primary {
+  background-color: var(--emerald-deep);
+  color: #ffffff;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.HireNexus-btn-primary:hover:not(:disabled) {
+  background-color: var(--emerald-hover);
+}
+
+.HireNexus-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.HireNexus-btn-secondary {
+  background-color: #ffffff;
+  color: var(--emerald-deep);
+  border: 1px solid var(--border-strong);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.HireNexus-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--emerald-mid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
