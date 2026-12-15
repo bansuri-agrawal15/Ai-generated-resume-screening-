@@ -32,7 +32,7 @@ export default defineConfig(() => {
       preview: {
     allowedHosts: true,
     host: true,
-    port: 10000
+   // port: 10000
   },
 
     resolve: {
