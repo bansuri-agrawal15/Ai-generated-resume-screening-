@@ -8,6 +8,7 @@ export default defineConfig(() => {
   return {
     plugins: [
       react(),
+      
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
@@ -28,6 +29,12 @@ export default defineConfig(() => {
         },
       },
     ],
+      preview: {
+    allowedHosts: true,
+    host: true,
+    port: 10000
+  },
+
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -36,6 +43,8 @@ export default defineConfig(() => {
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
+          allowedHosts: true,
+    host: true
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
